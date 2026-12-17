@@ -3,7 +3,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class TextReader {
-  public static String readText(Path path) throws IOException {
-    return Files.readString(path);
+  // 수정: stacktrace 보존
+  public static String readText(Path path) {
+    try {
+      return Files.readString(path);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
   }
 }
