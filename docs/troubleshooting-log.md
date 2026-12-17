@@ -117,7 +117,7 @@ B(조성우)
 
 > 잘못된 커밋이 원격 브랜치에 올라간 것을 확인
 
-![잘못 올라간 커밋 이미지](unwanted_commit_on_remote.png)
+![잘못 올라간 커밋 이미지](images/unwanted_commit_on_remote.png)
 
 ### 수행 절차
 
