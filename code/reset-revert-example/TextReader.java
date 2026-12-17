@@ -8,7 +8,7 @@ public class TextReader {
     try {
       return Files.readString(path);
     } catch (IOException e) {
-      throw new RuntimeException(e.getMessage());
+      throw new RuntimeException(e);
     }
   }
 }
