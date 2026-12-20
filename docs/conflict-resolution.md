@@ -129,12 +129,62 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 ### 참여자
 
+- A(한지원)는 [PR #2](https://github.com/b2-2-trio/b2-2/pull/2)에서 제출물 목록에 로그나 스크린샷을 첨부할 항목을 만들었다.
+- C(asdf422422)는 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)에서 충돌 해결 커밋과 PR을 연결할 항목을 만들고 충돌을 해결했다.
+
 ### 관련 브랜치와 파일
+
+- 작업 브랜치 `feature/conflict-2`에 `origin/main`을 병합했다.
+- 충돌 파일은 저장소 루트의 [SUBMISSION.md](../SUBMISSION.md)였다.
 
 ### 충돌 상황
 
+공통 조상 `93045e0`에는 `SUBMISSION.md`가 없었다. A와 C가 같은 경로에 파일을 각각 추가하면서 ‘Git 히스토리 증빙’ 아래의 제목을 다르게 작성했다. PR #2가 먼저 병합된 뒤 C가 `origin/main`을 가져오자 Git이 두 파일을 자동으로 합치지 못했다(`add/add`).
+
+> ```text
+> <<<<<<< HEAD
+> ### 충돌 해결 커밋 및 PR 링크
+> =======
+> ### 로그 텍스트 또는 스크린샷 링크
+> >>>>>>> origin/main
+> ```
+
 ### 해결 과정과 선택 이유
+
+PR #9 본문에서는 두 항목을 함께 두자고 제안했다. 실제 [해결 커밋 `0a6ff6c`](https://github.com/b2-2-trio/b2-2/commit/0a6ff6cddac3efcda2837797f1ecce52b161c42b)에는 C의 제목만 남았다. 커밋 링크로 변경 내용을, PR 링크로 제안과 리뷰 과정을 직접 확인할 수 있어 충돌 해결을 증빙하기에 적합하다.
+
+아래는 별도 복제본에서 같은 충돌을 재현하고 원격 해결본과 대조할 때 실행한 명령이다. 작업 브랜치는 `dedb1c2`, `origin/main`은 `7615a3f`에서 시작했다.
+
+```bash
+git merge origin/main
+git status --short
+git diff --name-only --diff-filter=U
+git show :2:SUBMISSION.md
+git show :3:SUBMISSION.md
+```
+
+`git status --short`에서 양쪽이 추가한 파일을 뜻하는 `AA`가 표시된 파일은 `SUBMISSION.md` 하나였다. 두 버전에서 제목 한 줄만 달랐으므로 현재 브랜치의 파일 전체를 선택해도 다른 내용은 사라지지 않았다.
+
+```bash
+git restore --ours -- SUBMISSION.md
+git add SUBMISSION.md
+git diff --name-only --diff-filter=U
+git diff --cached --check origin/main
+git diff --cached --exit-code 0a6ff6c
+```
 
 ### 결과와 증빙
 
+미해결 파일과 새 공백 오류가 없었고, 스테이징한 전체 내용이 해결 커밋과 일치했다. [병합 직후의 SUBMISSION.md](https://github.com/b2-2-trio/b2-2/blob/0a6ff6cddac3efcda2837797f1ecce52b161c42b/SUBMISSION.md#L23-L25)의 마지막 부분은 다음과 같다.
+
+```markdown
+## Git 히스토리 증빙
+
+### 충돌 해결 커밋 및 PR 링크
+```
+
+`0a6ff6c`는 `main`의 변경을 `feature/conflict-2`에 반영한 커밋이다. 작업 브랜치를 `main`에 병합하는 절차는 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)에서 별도로 진행한다.
+
 ### 배운 점
+
+새 파일도 두 브랜치에서 같은 경로에 서로 다른 내용으로 추가하면 충돌할 수 있다. 공통 양식은 먼저 `main`에 병합하고, 팀원들은 그 커밋에서 브랜치를 만든 뒤 담당 항목을 나눠 편집한다. 해결 후에는 PR에 제안한 내용과 실제 커밋의 차이도 확인한다.
