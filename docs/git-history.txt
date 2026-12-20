@@ -1,0 +1,53 @@
+* 84bc0ca docs: 충돌 해결 후 최종 병합 결과와 stash 실습 기준 커밋 명시
+*   c7d8904 chore: PR #9와 #10이 병합된 main을 실습 기록 브랜치에 반영
+|\
+| *   baa9415 Merge pull request #10 from b2-2-trio/feature/amend-practice
+| |\
+| | * 57425df docs: amend 전후 커밋 비교와 검증 결과 기록
+| | * a34399f docs: amend 실습 참여자와 재현 상황 기록
+| * |   d47c7a0 Merge pull request #9 from b2-2-trio/feature/conflict-2
+| |\ \
+| | |/
+| |/|
+| | * 21f67de docs: 두 번째 충돌 해결 과정과 git stash 실습 결과 기록
+| | *   0a6ff6c Merge branch 'main' into feature/conflict-2
+| | |\
+| | |/
+| |/|
+| | * dedb1c2 docs: 제출물 목록에 충돌 해결 커밋 및 PR 증빙 항목 추가
+* | | c93f9cd docs: 두 번째 충돌 해결 과정과 git stash 실습 결과 기록
+|/ /
+* |   7615a3f Merge pull request #8 from b2-2-trio/feature/reset-revert-example
+|\ \
+| * | 5f55572 docs: 문서 수정 및 소스파일 위치 이동
+| * | eb5f99f docs: 학습노트 추가
+| * | b809978 docs: git reset-revert에 관한 troubleshooting 기록 추가
+| * | 4e8c520 Revert "feat: 예외처리시 원본 예외의 메시지만 받도록 롤백 (의도적 실수, push 후 revert 실습용)"
+| * | 1c85c99 feat: 예외처리시 원본 예외의 메시지만 받도록 롤백 (의도적 실수, push 후 revert 실습용)
+| * | b197dd2 fix: TextReader StackTrace 누락 수정
+| * | 1e33e39 feat: TextReader 추가 (reset-revert 예시용)
+|/ /
+* |   ef2db3a Merge pull request #6 from b2-2-trio/feature/conflict-resolution-rules
+|\ \
+| * | 619b9de docs: 충돌 대응 절차 및 해결 기록 규칙 작성
+* | |   5bafd5c Merge pull request #4 from b2-2-trio/feature/pr-issue-rule-and-confilct1
+|\ \ \
+| |/ /
+|/| |
+| * | 03c447c docs: PR 및 리뷰 문서 보완
+| * | ce35f30 docs: 오타 수정
+| * |   8c3c26b docs: feature/repository-setup merge 및 PR/ISSUE 관련 규칙 생성
+| |\ \
+| |/ /
+|/| |
+* | |   035accf Merge pull request #2 from b2-2-trio/feature/repository-setup
+|\ \ \
+| |_|/
+|/| |
+| * | 5a5a5c3 docs: main 보호 규칙과 브랜치·커밋 컨벤션 문서화
+| * | 4f3ac5d docs: 제출물 목록과 Git 실습 기록 양식 추가
+|/ /
+| * b3f7401 docs: PR/리뷰 규칙 작성
+| * 13a91d6 docs: PR 템플릿 추가
+|/
+* 93045e0 Initial commit
