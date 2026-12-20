@@ -183,7 +183,11 @@ git diff --cached --exit-code 0a6ff6c
 ### 충돌 해결 커밋 및 PR 링크
 ```
 
-`0a6ff6c`는 `main`의 변경을 `feature/conflict-2`에 반영한 커밋이다. 작업 브랜치를 `main`에 병합하는 절차는 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)에서 별도로 진행한다.
+`0a6ff6c`에서 `main`의 변경을 `feature/conflict-2`에 반영하고 충돌을 해결했다. 이후 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)가 [커밋 `d47c7a0`](https://github.com/b2-2-trio/b2-2/commit/d47c7a0b7e55d34595726974d3edbc513a9b6003)으로 `main`에 병합됐다. 아래 명령이 출력 없이 종료 코드 0을 반환해 최종 병합본에도 같은 증빙 제목이 유지됐음을 확인했다.
+
+```bash
+git diff --exit-code 0a6ff6c d47c7a0 -- SUBMISSION.md
+```
 
 ### 배운 점
 
