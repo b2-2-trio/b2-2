@@ -184,10 +184,53 @@ revert commit의 이유를 상세하게 남기고 싶을 경우 --no-edit 옵션
 
 ### 참여자와 역할
 
+C(asdf422422)가 [충돌 기록 2](./conflict-resolution.md#충돌-기록-2)의 초안을 임시 저장하고, `main`에서 증빙 항목을 확인한 뒤 초안을 복구했다.
+
 ### 상황
+
+별도 복제본의 `feature/conflict-2`에서 충돌 기록을 작성하던 중, `main`의 `SUBMISSION.md`에 어떤 제목이 있었는지 확인해야 했다. 브랜치를 전환해도 커밋하지 않은 수정이 따라갈 수 있어, 초안을 잠시 치우고 깨끗한 상태에서 원본을 확인하기로 했다.
 
 ### 수행 절차
 
+1. 수정한 파일과 초안의 해시를 확인하고, 해당 파일만 설명을 붙여 임시 저장했다.
+
+   ```bash
+   git status --short --branch
+   git hash-object docs/conflict-resolution.md
+   git stash push -m "충돌 기록 2 초안" -- docs/conflict-resolution.md
+   git stash list
+   git status --short
+   ```
+
+   목록에 `stash@{0}: On feature/conflict-2: 충돌 기록 2 초안`이 생겼고, `git status --short`에는 변경 파일이 없었다.
+
+2. `main`에서 ‘로그 텍스트 또는 스크린샷 링크’라는 제목을 확인하고 작업 브랜치로 돌아왔다.
+
+   ```bash
+   git switch main
+   git status --short --branch
+   tail -n 3 SUBMISSION.md
+   git switch feature/conflict-2
+   ```
+
+3. 저장한 변경이 `docs/conflict-resolution.md` 한 파일에 16줄을 추가한 초안임을 확인한 뒤 복구했다.
+
+   ```bash
+   git stash show --stat 'stash@{0}'
+   git stash pop 'stash@{0}'
+   git hash-object docs/conflict-resolution.md
+   git status --short --branch
+   git stash list
+   ```
+
 ### 방법을 선택한 이유
 
+아직 해결 과정과 검증 결과를 쓰기 전이라 초안을 커밋하지 않고 작업을 이어 가려고 `stash push`를 사용했다. 한 번만 복구할 초안이므로 적용에 성공하면 목록에서도 제거하는 `pop`을 선택했다.
+
 ### 결과와 주의점
+
+저장 직전과 복구 직후의 파일 해시가 모두 `e7e64734f906abf9017602363707d53f49198956`로 같았다. 초안은 스테이징하지 않은 수정 상태로 돌아왔고, `git stash list`는 비어 있었다.
+
+- stash 목록은 브랜치 간에 공유되므로 복구할 브랜치와 저장 항목을 먼저 확인한다.
+- 기본 `stash push`는 추적하지 않는 파일을 제외한다. 새 파일도 함께 보관하려면 `-u`를 사용한다.
+- `pop` 중 충돌이 나면 항목이 목록에 남는다. 충돌을 해결하고 복구 내용을 검증한 뒤 해당 항목을 `git stash drop`으로 삭제한다.
