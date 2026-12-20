@@ -20,6 +20,7 @@
 - [팀 협업 가이드](./docs/CONTRIBUTING.md) · [PR 양식](./.github/pull_request_template.md)
 - [충돌 해결 기록](./docs/conflict-resolution.md) · [Git 트러블슈팅 기록](./docs/troubleshooting-log.md)
 - [조성우의 Git 협업 학습 노트](./docs/notes/조성우-학습노트.md)
+- [박서현의 Git 협업 학습 노트](./docs/notes/박서현-학습노트.md)
 
 ### Git 트러블슈팅
 
