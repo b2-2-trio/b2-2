@@ -4,13 +4,37 @@
 
 ### 참여자와 역할
 
+한지원(Part A) — amend 실습 및 기록
+
 ### 상황
+
+참여자와 실습 상황을 작성한 뒤 로컬 커밋 메시지를 `문서 수정`으로 남겼다. 어떤 문서를 왜 바꿨는지 알기 어려워 첫 푸시 전에 메시지를 고치기로 했다.
 
 ### 수행 절차
 
+`feature/amend-practice`에서 수정 전 커밋의 해시를 저장하고, 추가로 파일을 스테이징하지 않은 상태에서 메시지를 고쳤다.
+
+```console
+$ git add docs/troubleshooting-log.md
+$ git commit -m "문서 수정"
+$ before=$(git rev-parse HEAD)
+$ git log -1 --format='%h %s'
+6107edb 문서 수정
+$ git commit --amend -m "docs: amend 실습 참여자와 재현 상황 기록"
+$ git log -1 --format='%h %s'
+a34399f docs: amend 실습 참여자와 재현 상황 기록
+$ git diff --exit-code "$before" HEAD
+```
+
 ### 방법을 선택한 이유
 
+수정 대상은 아직 푸시하지 않은 마지막 커밋의 메시지였다. `git commit --amend -m`을 사용하면 기존 문서 변경을 담은 커밋에 구체적인 메시지를 붙일 수 있다.
+
 ### 결과와 주의점
+
+커밋 해시는 `6107edb`에서 `a34399f`로 바뀌었다. 두 커밋을 비교한 `git diff --exit-code`는 출력 없이 종료 코드 0을 반환해 파일 내용이 동일함을 확인했다.
+
+amend는 마지막 커밋을 새 커밋으로 교체한다. 수정 전에 다른 파일을 스테이징하면 그 변경도 포함된다. 이미 공유한 커밋을 교체하면 팀원이 기준으로 삼은 이력과 어긋날 수 있어 이번 실습은 첫 푸시 전에 진행했다.
 
 ## `git reset --soft`
 
