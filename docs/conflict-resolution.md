@@ -163,7 +163,9 @@ git show :2:SUBMISSION.md
 git show :3:SUBMISSION.md
 ```
 
-`git status --short`에서 양쪽이 추가한 파일을 뜻하는 `AA`가 표시된 파일은 `SUBMISSION.md` 하나였다. 두 버전에서 제목 한 줄만 달랐으므로 현재 브랜치의 파일 전체를 선택해도 다른 내용은 사라지지 않았다.
+`git status --short`에서 `SUBMISSION.md`만 `AA`(양쪽 브랜치에서 각각 추가)로 표시됐다. 현재 브랜치(`:2:`)와 `origin/main`(`:3:`)의 파일을 비교하니 증빙 제목 한 줄만 달랐다.
+
+`git restore --ours -- SUBMISSION.md`로 현재 브랜치인 `feature/conflict-2`의 파일 전체를 채택했다. 이때 충돌 마커가 사라지고 ‘충돌 해결 커밋 및 PR 링크’ 제목이 남았다. 이어서 `git add SUBMISSION.md`로 선택한 내용을 스테이징해 Git에 충돌 해결을 기록했다.
 
 ```bash
 git restore --ours -- SUBMISSION.md
@@ -183,7 +185,11 @@ git diff --cached --exit-code 0a6ff6c
 ### 충돌 해결 커밋 및 PR 링크
 ```
 
-`0a6ff6c`는 `main`의 변경을 `feature/conflict-2`에 반영한 커밋이다. 작업 브랜치를 `main`에 병합하는 절차는 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)에서 별도로 진행한다.
+`0a6ff6c`에서 `main`의 변경을 `feature/conflict-2`에 반영하고 충돌을 해결했다. 이후 [PR #9](https://github.com/b2-2-trio/b2-2/pull/9)가 [커밋 `d47c7a0`](https://github.com/b2-2-trio/b2-2/commit/d47c7a0b7e55d34595726974d3edbc513a9b6003)으로 `main`에 병합됐다. 아래 명령이 출력 없이 종료 코드 0을 반환해 최종 병합본에도 같은 증빙 제목이 유지됐음을 확인했다.
+
+```bash
+git diff --exit-code 0a6ff6c d47c7a0 -- SUBMISSION.md
+```
 
 ### 배운 점
 

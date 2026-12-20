@@ -228,7 +228,7 @@ C(asdf422422)가 [충돌 기록 2](./conflict-resolution.md#충돌-기록-2)의 
 
    목록에 `stash@{0}: On feature/conflict-2: 충돌 기록 2 초안`이 생겼고, `git status --short`에는 변경 파일이 없었다.
 
-2. `main`에서 ‘로그 텍스트 또는 스크린샷 링크’라는 제목을 확인하고 작업 브랜치로 돌아왔다.
+2. [실습 당시의 `main` (`7615a3f`)](https://github.com/b2-2-trio/b2-2/blob/7615a3f4c4522e6a1c2ea2a505bb66c5d7a19630/SUBMISSION.md#L25)에서 ‘로그 텍스트 또는 스크린샷 링크’라는 제목을 확인하고 작업 브랜치로 돌아왔다. [PR #9 병합 후](https://github.com/b2-2-trio/b2-2/blob/d47c7a0b7e55d34595726974d3edbc513a9b6003/SUBMISSION.md#L25)에는 같은 위치에 ‘충돌 해결 커밋 및 PR 링크’가 표시된다.
 
    ```bash
    git switch main
