@@ -163,7 +163,9 @@ git show :2:SUBMISSION.md
 git show :3:SUBMISSION.md
 ```
 
-`git status --short`에서 양쪽이 추가한 파일을 뜻하는 `AA`가 표시된 파일은 `SUBMISSION.md` 하나였다. 두 버전에서 제목 한 줄만 달랐으므로 현재 브랜치의 파일 전체를 선택해도 다른 내용은 사라지지 않았다.
+`git status --short`에서 `SUBMISSION.md`만 `AA`(양쪽 브랜치에서 각각 추가)로 표시됐다. 현재 브랜치(`:2:`)와 `origin/main`(`:3:`)의 파일을 비교하니 증빙 제목 한 줄만 달랐다.
+
+`git restore --ours -- SUBMISSION.md`로 현재 브랜치인 `feature/conflict-2`의 파일 전체를 채택했다. 이때 충돌 마커가 사라지고 ‘충돌 해결 커밋 및 PR 링크’ 제목이 남았다. 이어서 `git add SUBMISSION.md`로 선택한 내용을 스테이징해 Git에 충돌 해결을 기록했다.
 
 ```bash
 git restore --ours -- SUBMISSION.md
